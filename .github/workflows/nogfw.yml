@@ -1,0 +1,78 @@
+name: nogfw
+
+# 云端处理：全在 Actions 跑，本机不跑。
+# 按场分段：scene=all 全部，或指定单场 id 分段并行后本机拼接。
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "内部编号（如 EP001，仅内部使用）"
+        required: true
+        default: "EP000"
+      scene:
+        description: "部分 id（all = 全部）"
+        required: true
+        default: "all"
+      input:
+        description: "输入 JSON 路径（仓内）"
+        required: true
+      profile:
+        description: "sample=960x540 / final=1920x1080"
+        required: true
+        type: choice
+        options: ["sample", "final"]
+        default: "sample"
+
+permissions:
+  contents: read
+
+jobs:
+  nogfw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg + CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Build
+        run: |
+          if [ "${{ inputs.profile }}" = "final" ]; then
+            W=1920; H=1080; EXTRA="--upscale2160"
+          else
+            W=960; H=540; EXTRA=""
+          fi
+          mkdir -p out
+          python3 tools/build.py \
+            --input "${{ inputs.input }}" \
+            --episode "${{ inputs.episode }}" \
+            --scene "${{ inputs.scene }}" \
+            --width "$W" --height "$H" $EXTRA \
+            --out "out/${{ inputs.episode }}-${{ inputs.scene }}-${{ inputs.profile }}.mp4"
+
+      - name: Check
+        run: |
+          if [ "${{ inputs.profile }}" = "final" ]; then W=1920; H=1080; else W=960; H=540; fi
+          python3 tools/check.py \
+            "out/${{ inputs.episode }}-${{ inputs.scene }}-${{ inputs.profile }}.mp4" \
+            --expect-width "$W" --expect-height "$H" --expect-fps 24 \
+            --out "out/${{ inputs.episode }}-${{ inputs.scene }}-${{ inputs.profile }}.check.json"
+
+      - name: Upload artifact (retention 7 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nogfw-${{ inputs.episode }}-${{ inputs.scene }}-${{ inputs.profile }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: error

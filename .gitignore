@@ -1,0 +1,27 @@
+# 凭证与密钥：绝不入仓（部署包 CONNECTORS 第8节）
+.env
+.env.*
+credentials/
+*credentials*
+*secret*
+*token*
+*.key
+*.pem
+id_rsa*
+client_secret.json
+youtube.token.json
+
+# 产物与大文件：走 Actions artifact / 资产库，不入 git
+out/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.png
+frames/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
