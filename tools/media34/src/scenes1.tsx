@@ -31,13 +31,13 @@ export const S01: React.FC<{s: Shot}> = ({s}) => {
   const sc = ct * 0.45, base = Math.floor(sc) + 8;
   const pop = [0, 1, 2, 3].map((i) => ease((f - 30 - i * 3) / 12));
   return (
-    <Stage ry={lerp(f, [28, 70], [0, -18])} rx={lerp(f, [28, 70], [0, -4])} z={lerp(f, [0, 70], [0, 90])}>
-      <L x={40} y={150}><Term scroll={sc} rows={30} w={1000} fs={15} hide={pop[0] > 0 ? [base, base + 2, base + 4, base + 6] : []} /></L>
+    <Stage ry={lerp(f, [28, 70], [0, -8])} rx={lerp(f, [28, 70], [0, -3])} z={0}>
+      <L x={30} y={150}><Term scroll={sc} rows={30} w={980} fs={14.5} hide={pop[0] > 0 ? [base, base + 2, base + 4, base + 6] : []} /></L>
       {pop.map((p, i) => p > 0 && (
-        <L key={i} x={58} y={150 + 50 + (base + i * 2 - Math.floor(sc)) * 36 - 4} z={p * (90 + i * 70)}>
-          <div style={{position: 'relative', fontFamily: MONO, fontSize: 15, color: '#fff', background: 'rgba(10,24,46,0.92)', border: `1px solid ${C.dim}`, padding: '2px 0', width: 960, whiteSpace: 'nowrap'}}>
+        <L key={i} x={48} y={150 + 50 + (base + i * 2 - Math.floor(sc)) * 36 - 4} z={p * (90 + i * 70)}>
+          <div style={{position: 'relative', fontFamily: MONO, fontSize: 14.5, color: '#fff', background: 'rgba(10,24,46,0.92)', border: `1px solid ${C.dim}`, padding: '2px 0', width: 940, whiteSpace: 'nowrap'}}>
             {tcpLine(base + i * 2)}
-            {i === 0 && <AF x={tcpLine(base).indexOf('.443') * 9 - 8} y={-6} w={4 * 9 + 16} h={36} t0={s.af[0][0]} t1={s.af[0][1]} label="PORT 443" />}
+            {i === 0 && <AF x={tcpLine(base).indexOf('.443') * 8.7 - 8} y={-6} w={4 * 9 + 16} h={36} t0={s.af[0][0]} t1={s.af[0][1]} label="PORT 443" />}
           </div>
         </L>
       ))}
@@ -54,11 +54,11 @@ const Pkt: React.FC<{label: string; w: number}> = ({label, w}) => (
 export const S02: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
   const ct = ctime(f, [[0, 1], [12, 0.04], [70, 0.04]]);
-  const P: [string, number, number, number, number, number][] = [['SYN', 210, 170, 330, 120, 7], ['SYN, ACK', 270, 610, 630, -70, -7], ['ACK', 190, 250, 930, 160, 7]];
+  const P: [string, number, number, number, number, number][] = [['SYN', 210, 230, 330, 90, 6], ['SYN, ACK', 270, 580, 630, -50, -6], ['ACK', 190, 300, 930, 120, 6]];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{opacity: 0.22, left: -20, top: 90}}><Term scroll={f * 0.3} rows={32} w={1120} fs={15} /></AbsoluteFill>
-      <Stage ry={lerp(f, [0, 70], [20, -20])} rx={-4} z={40}>
+      <Stage ry={lerp(f, [0, 70], [12, -12])} rx={-3} z={20}>
         <L x={110} y={210} z={0}><div style={{width: 6, height: 900, background: C.dim}} /><div style={{fontFamily: MONO, fontSize: 24, color: C.white, marginTop: 10}}>192.0.2.36</div></L>
         <L x={940} y={210} z={0}><div style={{width: 6, height: 900, background: C.dim}} /><div style={{fontFamily: MONO, fontSize: 24, color: C.white, marginTop: 10, marginLeft: -150}}>203.0.113.10</div></L>
         {P.map(([lab, w, x, y, z, v], i) => (
@@ -82,9 +82,9 @@ export const S03: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
   const p = Math.min(1, f / 40), scroll = (DNSQ - 7) * (1 - Math.pow(1 - p, 3));
   return (
-    <Stage rx={lerp(f, [0, 80], [10, 6])} ry={lerp(f, [0, 80], [-9, 4])} z={lerp(f, [0, 80], [0, 90])}>
-      <L x={40} y={140}>
-        <WSWindow rows={28} rowAt={dnsRow} scroll={scroll} filter="ip.addr == 192.0.2.36" no0={1180}>
+    <Stage rx={lerp(f, [0, 80], [7, 4])} ry={lerp(f, [0, 80], [-6, 3])} z={lerp(f, [0, 80], [0, 40])}>
+      <L x={30} y={140}>
+        <WSWindow w={960} rows={28} rowAt={dnsRow} scroll={scroll} filter="ip.addr == 192.0.2.36" no0={1180}>
           <AF x={370} y={7 * RH} w={170} h={RH} t0={s.af[0][0]} t1={s.af[0][1]} label="DNS 88.88.88.88" />
           <AF x={190} y={8 * RH} w={170} h={RH} t0={s.af[1][0]} t1={s.af[1][1]} label="RESPONSE" seed={5} />
         </WSWindow>
@@ -100,14 +100,14 @@ const LAYERS = ['Frame 1194: 583 bytes on wire', 'Ethernet II, Src: Netgear_1e:c
 const TLS = ['Handshake Protocol: Client Hello', 'Version: TLS 1.2 (0x0303)', 'Extension: server_name', '  Server Name: cert.org.cn', 'Extension: application_layer_protocol_negotiation', '  ALPN Protocol: h2'];
 export const S04: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
-  const cam = 620 * ease(f / 38) + lerp(f, [38, 80], [0, 40]); // 推进穿过外层，AF 前停在 TLS 卡
+  const cam = 430 * ease(f / 38) + lerp(f, [38, 80], [0, 30]); // 推进穿过外层，AF 前停在 TLS 卡
   return (
     <Stage ry={lerp(f, [0, 80], [15, -4])} rx={-3} z={cam}>
       {LAYERS.map((n, i) => {
         const z = -i * 230, eff = z + cam, tls = i === 4;
         return (
-          <L key={n} x={tls ? 40 : 20 + i * 18} y={tls ? 430 : 180 + i * 62} z={z} ry={-5} o={tls ? 1 : lerp(f, [i * 7 + 6, i * 7 + 20], [0.6, 0])}>
-            <div style={{position: 'relative', width: 1000, height: tls ? 560 : 390, background: 'rgba(14,34,64,0.92)', border: `2px solid ${tls ? C.white : '#4d6380'}`, fontFamily: MONO, padding: '22px 30px', boxSizing: 'border-box', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'}}>
+          <L key={n} x={tls ? 30 : 15 + i * 15} y={tls ? 410 : 180 + i * 62} z={z} ry={-5} o={tls ? 1 : lerp(f, [i * 7 + 6, i * 7 + 20], [0.6, 0])}>
+            <div style={{position: 'relative', width: 1020, height: tls ? 620 : 390, background: 'rgba(14,34,64,0.92)', border: `2px solid ${tls ? C.white : '#4d6380'}`, fontFamily: MONO, padding: '22px 30px', boxSizing: 'border-box', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'}}>
               <div style={{fontSize: 28, color: tls ? '#fff' : '#9fb3c8', marginBottom: 18}}>› {n}</div>
               {tls && TLS.map((t, j) => <div key={j} style={{fontSize: 25, lineHeight: '52px', color: C.white, whiteSpace: 'pre'}}>{t}</div>)}
               {tls && <AF x={30 + 15 * 15} y={62 + 3 * 52} w={15 * 11 + 10} h={44} t0={s.af[0][0]} t1={s.af[0][1]} label="SNI" />}
@@ -129,9 +129,9 @@ export const S05: React.FC<{s: Shot}> = ({s}) => {
   const x = lerp(f, [0, 8], [1100, 0]);
   return (
     <AbsoluteFill style={{filter: f < 8 ? `blur(${lerp(f, [0, 8], [10, 0])}px)` : undefined}}>
-      <Stage ry={lerp(f, [8, 85], [6, -4])} rx={4} z={lerp(f, [8, 85], [0, 70])}>
-        <L x={40 + x} y={140}>
-          <WSWindow rows={28} rowAt={R5} scroll={lerp(f, [0, 10], [4, 0])} filter="tls || tcp" no0={2310} tint={(i) => (i === 6 && f >= red ? 'rgba(224,36,44,0.35)' : undefined)}>
+      <Stage ry={lerp(f, [8, 85], [4, -3])} rx={3} z={lerp(f, [8, 85], [0, 35])}>
+        <L x={30 + x} y={140}>
+          <WSWindow w={960} rows={28} rowAt={R5} scroll={lerp(f, [0, 10], [4, 0])} filter="tls || tcp" no0={2310} tint={(i) => (i === 6 && f >= red ? 'rgba(224,36,44,0.35)' : undefined)}>
             <AF x={190} y={6 * RH} w={170} h={RH} t0={t0} t1={t1} label="65.49.2.178" red={6} />
           </WSWindow>
           <div style={{position: 'absolute', left: 610, top: 128 + 6 * RH - 70}}><Warn x={0} y={0} at={red + 2} /></div>
@@ -146,16 +146,16 @@ export const S06: React.FC<{s: Shot}> = ({s}) => {
   const hex = (r: number, c: number) => (r === 1 && c < 3 ? ['16', '03', '01'][c] : r === 4 && (c === 6 || c === 7) ? '00' : ((r * 37 + c * 11 + 5) % 256).toString(16).padStart(2, '0'));
   const hot = (r: number, c: number) => (r === 1 && c < 3) || (r === 4 && (c === 6 || c === 7));
   return (
-    <Stage z={lerp(f, [0, 65], [-120, 340])} rz={lerp(f, [30, 65], [0, -8])} rx={5}>
-      <L x={30} y={180}>
+    <Stage z={lerp(f, [0, 65], [-80, 220])} rz={lerp(f, [30, 65], [0, -6])} rx={4}>
+      <L x={20} y={180}>
         {Array.from({length: 16}, (_, r) => (
-          <div key={r} style={{position: 'relative', height: 64, fontFamily: MONO, fontSize: 32, whiteSpace: 'pre'}}>
+          <div key={r} style={{position: 'relative', height: 64, fontFamily: MONO, fontSize: 30, whiteSpace: 'pre'}}>
             <span style={{color: '#5f7186'}}>{(r * 16).toString(16).padStart(4, '0')}  </span>
-            {Array.from({length: 16}, (_, c) => <span key={c} style={{position: 'absolute', left: 130 + c * 54, color: hot(r, c) ? '#fff' : C.white, opacity: hot(r, c) ? 1 : 0.3}}>{hex(r, c)}</span>)}
+            {Array.from({length: 16}, (_, c) => <span key={c} style={{position: 'absolute', left: 125 + c * 50, color: hot(r, c) ? '#fff' : C.white, opacity: hot(r, c) ? 1 : 0.3}}>{hex(r, c)}</span>)}
           </div>
         ))}
-        <AF x={120} y={64 - 6} w={54 * 3} h={56} t0={s.af[0][0]} t1={s.af[0][1]} label="RECORD 16 03 01 · HANDSHAKE" />
-        <AF x={120 + 54 * 6} y={64 * 4 - 6} w={54 * 2} h={56} t0={s.af[1][0]} t1={s.af[1][1]} label="EXT 00 00 · SNI" seed={7} />
+        <AF x={115} y={64 - 6} w={50 * 3} h={56} t0={s.af[0][0]} t1={s.af[0][1]} label="RECORD 16 03 01 · HANDSHAKE" />
+        <AF x={115 + 50 * 6} y={64 * 4 - 6} w={50 * 2} h={56} t0={s.af[1][0]} t1={s.af[1][1]} label="EXT 00 00 · SNI" seed={7} />
       </L>
     </Stage>
   );
@@ -169,11 +169,11 @@ export const S07: React.FC<{s: Shot}> = ({s}) => {
   return (
     <Stage rx={lerp(f, [0, 60], [12, -5])} z={50}>
       {FAN.map((t, i) => {
-        const a = lerp(f, [0, 14], [0, -7 + i * 3.5]);
+        const a = lerp(f, [0, 14], [0, -5 + i * 2.5]);
         const h = hits[i];
         return (
-          <L key={i} x={90} y={230 + i * 150} style={{transformOrigin: '450px 39px', transform: `rotate(${a}deg)`}}>
-            <div style={{position: 'relative', width: 900, height: 78, background: 'rgba(255,255,255,0.55)', fontFamily: MONO, fontSize: 27, lineHeight: '78px', paddingLeft: 24, color: '#10161f', opacity: h ? 1 : 0.6, whiteSpace: 'nowrap'}}>
+          <L key={i} x={110} y={230 + i * 150} style={{transformOrigin: '430px 39px', transform: `rotate(${a}deg)`}}>
+            <div style={{position: 'relative', width: 860, height: 78, background: 'rgba(255,255,255,0.55)', fontFamily: MONO, fontSize: 27, lineHeight: '78px', paddingLeft: 24, color: '#10161f', opacity: h ? 1 : 0.6, whiteSpace: 'nowrap'}}>
               {t}
               {h && <AF x={10} y={10} w={t.length * 16.2 + 20} h={58} t0={s.af[h[1]][0]} t1={s.af[h[1]][1]} label={h[2]} seed={h[3]} />}
             </div>
@@ -191,7 +191,7 @@ export const S08: React.FC<{s: Shot}> = () => {
   return (
     <AbsoluteFill style={{filter: 'blur(1.2px)'}}>
       <Stage ry={-5} rx={4}>
-        <L x={lerp(f, [0, 60], [40, -60])} y={120}><WSWindow w={1000} rows={32} rowAt={genRow(8)} scroll={sc} filter="tcp || udp" no0={4021} /></L>
+        <L x={lerp(f, [0, 60], [30, -30])} y={120}><WSWindow w={960} rows={32} rowAt={genRow(8)} scroll={sc} filter="tcp || udp" no0={4021} /></L>
       </Stage>
       {Array.from({length: 14}, (_, i) => <div key={i} style={{position: 'absolute', left: 0, top: 80 + i * 92, width: 1080, height: 3, background: '#fff', opacity: 0.05 + 0.04 * Math.sin(i * 3 + f)}} />)}
     </AbsoluteFill>

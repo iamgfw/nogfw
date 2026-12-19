@@ -13,7 +13,7 @@ const R9 = (i: number): Row => i === 9 ? {k: 'RST', src: '192.0.2.36', dst: '203
   : i === 8 ? {k: 'FIN', src: '203.0.113.44', dst: '192.0.2.36', proto: 'TCP', len: 74, info: '443 → 60522 [FIN, ACK] Seq=2428 Ack=931'}
   : i === 11 ? {k: 'TCP', src: '211.94.161.7', dst: '192.0.2.36', proto: 'TLSv1.2', len: 660, info: 'Application Data'} : genRow(9)(i);
 const RSTWin: React.FC<{scroll: number; children?: React.ReactNode}> = ({scroll, children}) => (
-  <AbsoluteFill><L x={40} y={140}><WSWindow rows={28} rowAt={R9} scroll={scroll} filter="tcp.flags.reset == 1 || tls" no0={4630}>{children}</WSWindow></L></AbsoluteFill>
+  <AbsoluteFill><L x={30} y={140}><WSWindow w={960} rows={28} rowAt={R9} scroll={scroll} filter="tcp.flags.reset == 1 || tls" no0={4630}>{children}</WSWindow></L></AbsoluteFill>
 );
 
 export const S09: React.FC<{s: Shot}> = ({s}) => {
@@ -23,7 +23,7 @@ export const S09: React.FC<{s: Shot}> = ({s}) => {
   return (
     <Shake at={[22]}>
       <Shatter p={p} flash={flash}>
-        <RSTWin scroll={scroll}><AF x={720} y={(9 - 3) * RH} w={260} h={RH} t0={s.af[0][0]} t1={s.af[0][1]} label="RST ①" red={0} /></RSTWin>
+        <RSTWin scroll={scroll}><AF x={720} y={(9 - 3) * RH} w={220} h={RH} t0={s.af[0][0]} t1={s.af[0][1]} label="RST ①" red={0} /></RSTWin>
       </Shatter>
     </Shake>
   );
@@ -37,7 +37,7 @@ export const S10: React.FC<{s: Shot}> = ({s}) => {
     <Shake at={[16]}>
       <Stage ry={lerp(f, [24, 70], [0, -30])} rx={lerp(f, [24, 70], [0, 8])}>
         <Shatter p={p} flash={flash}>
-          <RSTWin scroll={7}><AF x={720} y={(13 - 7) * RH} w={260} h={RH} t0={s.af[0][0]} t1={s.af[0][1]} label="RST ②" red={0} /></RSTWin>
+          <RSTWin scroll={7}><AF x={720} y={(13 - 7) * RH} w={220} h={RH} t0={s.af[0][0]} t1={s.af[0][1]} label="RST ②" red={0} /></RSTWin>
         </Shatter>
       </Stage>
     </Shake>
@@ -117,8 +117,8 @@ export const S14: React.FC<{s: Shot}> = ({s}) => {
   const blob = (i: number) => Array.from({length: 38}, (_, j) => String.fromCharCode(((i * 29 + j * 13) % 90) + 36)).join('').replace(/[<>&]/g, '.');
   return (
     <Stage rx={4} ry={lerp(f, [0, 65], [-7, 6])} z={lerp(f, [0, 65], [0, 80])}>
-      <L x={40} y={130}>
-        <div style={{position: 'relative', width: 1000, height: 1060, background: 'rgba(255,255,255,0.55)', fontFamily: MONO, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}}>
+      <L x={30} y={130}>
+        <div style={{position: 'relative', width: 980, height: 1060, background: 'rgba(255,255,255,0.55)', fontFamily: MONO, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}}>
           <div style={{height: 34, lineHeight: '34px', paddingLeft: 14, background: 'rgba(240,240,240,0.86)', fontSize: 16, color: '#10161f'}}>Wireshark · Follow TLS Stream (tcp.stream eq 7) · wireshark_Ethernet0.pcapng</div>
           <div style={{position: 'absolute', top: 44 - off, left: 10, right: 10}}>
             {Array.from({length: 26}, (_, j) => { const i = first + j, cli = i % 3 !== 2;
@@ -137,9 +137,9 @@ export const S15: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
   const t = ctime(f, [[0, 0.05], [8, 0.05], [30, 1], [55, 1]]) * 2.5;
   return (
-    <Stage s={lerp(f, [0, 55], [1.7, 0.95])} rz={lerp(f, [0, 55], [-2, -6])} ry={lerp(f, [0, 55], [0, 9])}>
+    <Stage s={lerp(f, [0, 55], [1.45, 0.92])} rz={lerp(f, [0, 55], [-2, -6])} ry={lerp(f, [0, 55], [0, 9])}>
       <Streams t={t} n={36} hi={18} />
-      <L x={40} y={40 + 18 * (1360 / 36) - 24}><AF x={0} y={0} w={1000} h={48} t0={s.af[0][0]} t1={s.af[0][1]} label="FLOW · PROFILED" /></L>
+      <L x={60} y={40 + 18 * (1360 / 36) - 24}><AF x={0} y={0} w={940} h={48} t0={s.af[0][0]} t1={s.af[0][1]} label="FLOW · PROFILED" /></L>
     </Stage>
   );
 };
