@@ -4,9 +4,10 @@ import React from 'react';
 import {Audio, Sequence, interpolate, staticFile} from 'remotion';
 import {FPS, SHOTS, START, TOTAL, toNew} from './shots';
 
+const MASTER = 0.774;
 const VO_AT = 4 * FPS, VO_END = VO_AT + Math.ceil(33.92 * FPS); // 口播 intro-voiceover-f-v1，33.92 秒
 // 配乐：开头重击不做淡入；旁白期间压到 0.55（前后 10 帧过渡）；结尾用曲子自身的淡出，只在最后 6 帧收到 0
-const music = (f: number) => 0.85 * interpolate(f, [TOTAL - 4, TOTAL], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+const music = (f: number) => MASTER * 0.85 * interpolate(f, [TOTAL - 4, TOTAL], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
   * interpolate(f, [VO_AT - 10, VO_AT, VO_END, VO_END + 15], [1, 0.55, 0.55, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 // 音效：旁白期间压到 0.7，避免盖住人声
 const duck = (at: number) => (at >= VO_AT && at < VO_END ? 0.7 : 1);
@@ -36,9 +37,9 @@ export const cues = () => {
 export const SoundTrack: React.FC = () => (
   <>
     <Audio src={staticFile('audio/mus-poi-v2-40s.wav')} volume={music} />
-    <Sequence from={VO_AT} layout="none"><Audio src={staticFile('audio/vo-intro.mp3')} volume={1.15} /></Sequence>
+    <Sequence from={VO_AT} layout="none"><Audio src={staticFile('audio/vo-intro.mp3')} volume={MASTER * 1.15} /></Sequence>
     {cues().map((c, i) => (
-      <Sequence key={i} from={c.at} durationInFrames={100} layout="none"><Audio src={staticFile(`audio/${c.file}.wav`)} volume={c.vol * duck(c.at)} /></Sequence>
+      <Sequence key={i} from={c.at} durationInFrames={100} layout="none"><Audio src={staticFile(`audio/${c.file}.wav`)} volume={MASTER * c.vol * duck(c.at)} /></Sequence>
     ))}
   </>
 );

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Composition, Sequence, registerRoot} from 'remotion';
-import {FPS, SHOTS, START, TOTAL, toOld, type Shot} from './shots';
+import {BLACK_AT, FPS, SHOTS, START, TOTAL, toOld, type Shot} from './shots';
 import {TimeMap} from './time';
 import {Background, Grade} from './fx';
 import {S01, S02, S03, S04, S05, S06, S07, S08} from './scenes1';
@@ -25,6 +25,9 @@ export const Media34: React.FC = () => (
           return <Sequence key={s.id} from={START[i]} durationInFrames={s.dur}><TimeMap fn={(f) => toOld(s, f)}><Scene s={s} /></TimeMap></Sequence>;
         })}
       </div>
+      <Sequence from={START[SHOTS.length - 1] + BLACK_AT} durationInFrames={TOTAL - START[SHOTS.length - 1] - BLACK_AT}>
+        <AbsoluteFill style={{background: '#000'}} />
+      </Sequence>
     </Grade>
     <SoundTrack />
   </AbsoluteFill>
