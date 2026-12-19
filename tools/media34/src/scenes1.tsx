@@ -32,12 +32,12 @@ export const S01: React.FC<{s: Shot}> = ({s}) => {
   const pop = [0, 1, 2, 3].map((i) => ease((f - 30 - i * 3) / 12));
   return (
     <Stage ry={lerp(f, [28, 70], [0, -8])} rx={lerp(f, [28, 70], [0, -3])} z={0}>
-      <L x={30} y={150}><Term scroll={sc} rows={30} w={980} fs={14.5} hide={pop[0] > 0 ? [base, base + 2, base + 4, base + 6] : []} /></L>
+      <L x={30} y={150}><Term scroll={sc} rows={30} w={980} fs={13.5} hide={pop[0] > 0 ? [base, base + 2, base + 4, base + 6] : []} /></L>
       {pop.map((p, i) => p > 0 && (
         <L key={i} x={48} y={150 + 50 + (base + i * 2 - Math.floor(sc)) * 36 - 4} z={p * (90 + i * 70)}>
-          <div style={{position: 'relative', fontFamily: MONO, fontSize: 14.5, color: '#fff', background: 'rgba(10,24,46,0.92)', border: `1px solid ${C.dim}`, padding: '2px 0', width: 940, whiteSpace: 'nowrap'}}>
+          <div style={{position: 'relative', fontFamily: MONO, fontSize: 13.5, color: '#fff', background: 'rgba(10,24,46,0.92)', border: `1px solid ${C.dim}`, padding: '2px 0', width: 940, whiteSpace: 'nowrap'}}>
             {tcpLine(base + i * 2)}
-            {i === 0 && <AF x={tcpLine(base).indexOf('.443') * 8.7 - 8} y={-6} w={4 * 9 + 16} h={36} t0={s.af[0][0]} t1={s.af[0][1]} label="PORT 443" />}
+            {i === 0 && <AF x={tcpLine(base).indexOf('.443') * 8.1 - 8} y={-6} w={4 * 9 + 16} h={36} t0={s.af[0][0]} t1={s.af[0][1]} label="PORT 443" />}
           </div>
         </L>
       ))}
@@ -47,14 +47,14 @@ export const S01: React.FC<{s: Shot}> = ({s}) => {
 
 const Pkt: React.FC<{label: string; w: number}> = ({label, w}) => (
   <div style={{position: 'relative', width: w, height: 54}}>
-    {[3, 2, 1].map((k) => <div key={k} style={{position: 'absolute', left: -k * 46, top: 0, width: w, height: 54, borderRadius: 27, border: `2px solid ${C.white}`, opacity: 0.09 * k}} />)}
+    {[3, 2, 1].map((k) => <div key={k} style={{position: 'absolute', left: -k * 28, top: 0, width: w, height: 54, borderRadius: 27, border: `2px solid ${C.white}`, opacity: 0.09 * k}} />)}
     <div style={{position: 'absolute', inset: 0, borderRadius: 27, background: 'rgba(10,24,46,0.95)', border: `2px solid ${C.white}`, color: '#fff', fontFamily: MONO, fontSize: 26, lineHeight: '50px', textAlign: 'center'}}>{label}</div>
   </div>
 );
 export const S02: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
   const ct = ctime(f, [[0, 1], [12, 0.04], [70, 0.04]]);
-  const P: [string, number, number, number, number, number][] = [['SYN', 210, 230, 330, 90, 6], ['SYN, ACK', 270, 580, 630, -50, -6], ['ACK', 190, 300, 930, 120, 6]];
+  const P: [string, number, number, number, number, number][] = [['SYN', 210, 270, 330, 90, 6], ['SYN, ACK', 270, 570, 630, -50, -6], ['ACK', 190, 340, 930, 120, 6]];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{opacity: 0.22, left: -20, top: 90}}><Term scroll={f * 0.3} rows={32} w={1120} fs={15} /></AbsoluteFill>
@@ -100,13 +100,13 @@ const LAYERS = ['Frame 1194: 583 bytes on wire', 'Ethernet II, Src: Netgear_1e:c
 const TLS = ['Handshake Protocol: Client Hello', 'Version: TLS 1.2 (0x0303)', 'Extension: server_name', '  Server Name: cert.org.cn', 'Extension: application_layer_protocol_negotiation', '  ALPN Protocol: h2'];
 export const S04: React.FC<{s: Shot}> = ({s}) => {
   const f = useF();
-  const cam = 430 * ease(f / 38) + lerp(f, [38, 80], [0, 30]); // 推进穿过外层，AF 前停在 TLS 卡
+  const cam = 260 * ease(f / 38) + lerp(f, [38, 80], [0, 20]); // 推进穿过外层，AF 前停在 TLS 卡
   return (
     <Stage ry={lerp(f, [0, 80], [15, -4])} rx={-3} z={cam}>
       {LAYERS.map((n, i) => {
         const z = -i * 230, eff = z + cam, tls = i === 4;
         return (
-          <L key={n} x={tls ? 30 : 15 + i * 15} y={tls ? 410 : 180 + i * 62} z={z} ry={-5} o={tls ? 1 : lerp(f, [i * 7 + 6, i * 7 + 20], [0.6, 0])}>
+          <L key={n} x={tls ? 30 : 15 + i * 15} y={tls ? 390 : 180 + i * 62} z={z} ry={-5} o={tls ? 1 : lerp(f, [i * 7 + 6, i * 7 + 20], [0.6, 0])}>
             <div style={{position: 'relative', width: 1020, height: tls ? 620 : 390, background: 'rgba(14,34,64,0.92)', border: `2px solid ${tls ? C.white : '#4d6380'}`, fontFamily: MONO, padding: '22px 30px', boxSizing: 'border-box', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'}}>
               <div style={{fontSize: 28, color: tls ? '#fff' : '#9fb3c8', marginBottom: 18}}>› {n}</div>
               {tls && TLS.map((t, j) => <div key={j} style={{fontSize: 25, lineHeight: '52px', color: C.white, whiteSpace: 'pre'}}>{t}</div>)}
@@ -146,16 +146,16 @@ export const S06: React.FC<{s: Shot}> = ({s}) => {
   const hex = (r: number, c: number) => (r === 1 && c < 3 ? ['16', '03', '01'][c] : r === 4 && (c === 6 || c === 7) ? '00' : ((r * 37 + c * 11 + 5) % 256).toString(16).padStart(2, '0'));
   const hot = (r: number, c: number) => (r === 1 && c < 3) || (r === 4 && (c === 6 || c === 7));
   return (
-    <Stage z={lerp(f, [0, 65], [-80, 220])} rz={lerp(f, [30, 65], [0, -6])} rx={4}>
+    <Stage z={lerp(f, [0, 65], [-60, 140])} rz={lerp(f, [30, 65], [0, -6])} rx={4}>
       <L x={20} y={180}>
         {Array.from({length: 16}, (_, r) => (
           <div key={r} style={{position: 'relative', height: 64, fontFamily: MONO, fontSize: 30, whiteSpace: 'pre'}}>
             <span style={{color: '#5f7186'}}>{(r * 16).toString(16).padStart(4, '0')}  </span>
-            {Array.from({length: 16}, (_, c) => <span key={c} style={{position: 'absolute', left: 125 + c * 50, color: hot(r, c) ? '#fff' : C.white, opacity: hot(r, c) ? 1 : 0.3}}>{hex(r, c)}</span>)}
+            {Array.from({length: 16}, (_, c) => <span key={c} style={{position: 'absolute', left: 120 + c * 48, color: hot(r, c) ? '#fff' : C.white, opacity: hot(r, c) ? 1 : 0.3}}>{hex(r, c)}</span>)}
           </div>
         ))}
-        <AF x={115} y={64 - 6} w={50 * 3} h={56} t0={s.af[0][0]} t1={s.af[0][1]} label="RECORD 16 03 01 · HANDSHAKE" />
-        <AF x={115 + 50 * 6} y={64 * 4 - 6} w={50 * 2} h={56} t0={s.af[1][0]} t1={s.af[1][1]} label="EXT 00 00 · SNI" seed={7} />
+        <AF x={110} y={64 - 6} w={48 * 3} h={56} t0={s.af[0][0]} t1={s.af[0][1]} label="RECORD 16 03 01 · HANDSHAKE" />
+        <AF x={110 + 48 * 6} y={64 * 4 - 6} w={48 * 2} h={56} t0={s.af[1][0]} t1={s.af[1][1]} label="EXT 00 00 · SNI" seed={7} />
       </L>
     </Stage>
   );
@@ -175,7 +175,7 @@ export const S07: React.FC<{s: Shot}> = ({s}) => {
           <L key={i} x={110} y={230 + i * 150} style={{transformOrigin: '430px 39px', transform: `rotate(${a}deg)`}}>
             <div style={{position: 'relative', width: 860, height: 78, background: 'rgba(255,255,255,0.55)', fontFamily: MONO, fontSize: 27, lineHeight: '78px', paddingLeft: 24, color: '#10161f', opacity: h ? 1 : 0.6, whiteSpace: 'nowrap'}}>
               {t}
-              {h && <AF x={10} y={10} w={t.length * 16.2 + 20} h={58} t0={s.af[h[1]][0]} t1={s.af[h[1]][1]} label={h[2]} seed={h[3]} />}
+              {h && <AF x={200} y={10} w={t.length * 16.2 - 180} h={58} t0={s.af[h[1]][0]} t1={s.af[h[1]][1]} label={h[2]} seed={h[3]} />}
             </div>
           </L>
         );

@@ -139,7 +139,7 @@ export const S15: React.FC<{s: Shot}> = ({s}) => {
   return (
     <Stage s={lerp(f, [0, 55], [1.45, 0.92])} rz={lerp(f, [0, 55], [-2, -6])} ry={lerp(f, [0, 55], [0, 9])}>
       <Streams t={t} n={36} hi={18} />
-      <L x={60} y={40 + 18 * (1360 / 36) - 24}><AF x={0} y={0} w={940} h={48} t0={s.af[0][0]} t1={s.af[0][1]} label="FLOW · PROFILED" /></L>
+      <L x={120} y={40 + 18 * (1360 / 36) - 24}><AF x={0} y={0} w={880} h={48} t0={s.af[0][0]} t1={s.af[0][1]} label="FLOW · PROFILED" /></L>
     </Stage>
   );
 };
