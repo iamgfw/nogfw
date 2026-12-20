@@ -143,10 +143,10 @@ export const AudioTrack: React.FC<{ep: number; lines: number; sfx?: {at: number;
   return (
     <>
       <Audio src={staticFile(`bgm${ep}.mp3`)} loop volume={(f) =>
-        0.17 * clamp01(f / 12) * clamp01((durationInFrames - f) / 38)} />
+        0.22 * clamp01(f / 12) * clamp01((durationInFrames - f) / 38)} />
       {Array.from({length: lines}).map((_, i) => (
         <Sequence key={i} from={Math.round(t.starts[i] * FPS)}>
-          <Audio src={staticFile(`voice/e${ep}-${i + 1}.mp3`)} volume={0.78} />
+          <Audio src={staticFile(`voice/e${ep}-${i + 1}.mp3`)} volume={0.82} />
         </Sequence>
       ))}
       {sfx.map((s, i) => (

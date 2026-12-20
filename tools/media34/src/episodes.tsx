@@ -17,7 +17,7 @@ export const Ep1: React.FC = () => {
       <Bg dark={frame / 25 < s[1] ? 0.72 : 0} />
       <AudioTrack ep={1} lines={5} sfx={[{at: s[1] + 0.55, src: "hit.wav", vol: 0.4},
         {at: s[3] + 0.4, src: "swoosh.wav", vol: 0.25}, {at: card, src: "beep.wav", vol: 0.2}]} />
-      {frame / 25 < s[1] && <TypeText text="警察让他删了库。" t0={s[0]} cps={6} size={92} top={600} />}
+      {frame / 25 < s[1] && <TypeText text="警察让他删了库。" t0={s[0]} cps={8.5} size={92} top={600} />}
       {/* 仓库卡被删 + 备份砖垒起 */}
       {frame / 25 >= s[1] && frame / 25 < s[3] && (
         <>
@@ -27,7 +27,7 @@ export const Ep1: React.FC = () => {
             background: "rgba(16,24,38,.94)", border: "2px solid rgba(140,175,215,.4)",
             padding: "34px 40px", opacity: 1 - wallP * 0.75,
             transform: `scale(${1 - delP * 0.06}) rotate(${-delP * 1.6}deg)`,
-            filter: `grayscale(${delP})`}}>
+            filter: `grayscale(${delP * 0.55})`}}>
             <div style={{fontFamily: FONT, fontSize: 46, color: W}}>clowwindy / shadowsocks</div>
             {[0.92, 0.7, 0.82, 0.55].map((w, i) => (
               <div key={i} style={{height: 20, borderRadius: 6, marginTop: 22, width: `${w * 100}%`,
@@ -85,7 +85,7 @@ export const Ep2: React.FC = () => {
   const stampP = pop(frame, s[0] + 0.55, 0.22);
   const yearP = ease(prog(frame, s[1] + 0.2, s[1] + 2.0));
   const year = Math.round(2003 + yearP * 23);
-  const qP = prog(frame, s[3] + 0.15, s[3] + 1.1);
+  const qP = prog(frame, s[3] + 0.05, s[3] + 0.85);
   const inCard = frame / 25 >= card;
   const bills = ["服务器", "带宽", "维护的人"];
   return (
@@ -143,7 +143,7 @@ export const Ep2: React.FC = () => {
               strokeLinecap="round" strokeDasharray={1496}
               strokeDashoffset={1496 * (1 - ease(qP))} transform="rotate(-90 280 280)" />
             <text x={280} y={390} textAnchor="middle" fontFamily={FONT} fontSize={320}
-              fontWeight={700} fill={Y} opacity={pop(frame, s[3] + 0.5)}>?</text>
+              fontWeight={700} fill={Y} opacity={pop(frame, s[3] + 0.22)}>?</text>
           </svg>
         </>
       )}
@@ -177,7 +177,7 @@ export const Ep3: React.FC = () => {
         {at: s[1] + 1.6, src: "beep.wav", vol: 0.18}, {at: s[1] + 3.0, src: "beep.wav", vol: 0.18},
         {at: card, src: "swoosh.wav", vol: 0.25}]} />
       {frame / 25 < s[1] && (
-        <TypeText text={"你手里第一把梯子，\n是什么？"} t0={s[0]} cps={6.5} size={88} top={540} color={W} />
+        <TypeText text={"你手里第一把梯子，\n是什么？"} t0={s[0]} cps={9.5} size={88} top={540} color={W} />
       )}
       {frame / 25 >= s[1] && frame / 25 < s[3] && (
         <>
@@ -262,8 +262,8 @@ export const Ep4: React.FC = () => {
         <>
           <BigText t0={s[2]} size={78} top={190}>每封一次，梯子就<br />换一种<HL>活法</HL></BigText>
           <BrickWall rows={4} t0={s[2] - 2} top={920} opacity={0.95} />
-          <div style={{position: "absolute", left: 430, top: 920 - rungP * 470, opacity: 1}}>
-            <Ladder x={0} y={0} h={200 + rungP * 470} rungs={Math.max(2, Math.round(2 + rungP * 7))} />
+          <div style={{position: "absolute", left: 430, top: 920 - rungP * 420, opacity: 1}}>
+            <Ladder x={0} y={0} h={330 + rungP * 420} rungs={Math.max(2, Math.round(2 + rungP * 7))} />
           </div>
         </>
       )}
