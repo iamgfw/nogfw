@@ -22,7 +22,7 @@ jobs:
           for i in 1 2 3 4; do
             npx remotion render src/index.ts Entry0$i out/entry0$i.mp4 --codec=h264 --crf=18 --concurrency=4
           done
-          for f in out/*.mp4; do echo "== $f"; ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"; done
+          ls -lh out/
       - uses: actions/upload-artifact@v4
         with:
           name: media34
