@@ -1,0 +1,30 @@
+name: media
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: tools/media34
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Render
+        working-directory: tools/media34
+        run: |
+          mkdir -p out
+          for i in 1 2 3 4; do
+            npx remotion render src/index.ts Entry0$i out/entry0$i.mp4 --codec=h264 --crf=18 --concurrency=4
+          done
+          for f in out/*.mp4; do echo "== $f"; ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media34
+          path: tools/media34/out/*.mp4
+          retention-days: 7
